@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1030">
+  <title>Кто ты из Маленького принца?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Marck+Script&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #eef0fc;
+      --bg2: #cdd5f4;
+      --ink: #1d2250;
+      --soft: #4a5088;
+      --card: rgba(255, 255, 255, .72);
+      --line: #b3bde8;
+      --gold: #c28a00;
+      --on: #e0a800;
+      --off: #b3bde8;
+      --dots: .35;
+      color-scheme: light
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg1: #0e1030;
+        --bg2: #1c2152;
+        --ink: #f3efdc;
+        --soft: #b9bddf;
+        --card: rgba(255, 255, 255, .07);
+        --line: #3b4283;
+        --gold: #f2c94c;
+        --on: #f2c94c;
+        --off: #363c78;
+        --dots: 1;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg1: #0e1030;
+      --bg2: #1c2152;
+      --ink: #f3efdc;
+      --soft: #b9bddf;
+      --card: rgba(255, 255, 255, .07);
+      --line: #3b4283;
+      --gold: #f2c94c;
+      --on: #f2c94c;
+      --off: #363c78;
+      --dots: 1;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      height: 100%;
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Lora", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg2), var(--bg1) 70%) fixed;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--dots);
+      background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 80% 12%, #fff, transparent), radial-gradient(2px 2px at 64% 38%, #ffe9a8, transparent), radial-gradient(1px 1px at 28% 62%, #fff, transparent), radial-gradient(1.5px 1.5px at 90% 70%, #fff, transparent), radial-gradient(1px 1px at 8% 88%, #ffe9a8, transparent), radial-gradient(1.5px 1.5px at 48% 92%, #fff, transparent)
+    }
+
+    main {
+      position: relative;
+      width: 100%;
+      max-width: 620px
+    }
+
+    h1,
+    h2 {
+      font-family: "Marck Script", "Segoe Script", cursive;
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.15
+    }
+
+    h1 {
+      font-size: clamp(40px, 9vw, 60px)
+    }
+
+    h2 {
+      font-size: clamp(26px, 6vw, 34px)
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 24px;
+      backdrop-filter: blur(4px)
+    }
+
+    .start {
+      text-align: center;
+      padding-top: 36px
+    }
+
+    .start p {
+      max-width: 30em;
+      margin: 18px auto 28px;
+      color: var(--soft)
+    }
+
+    .planet {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #ffe08a, var(--on) 55%, #8a5f00);
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+      box-shadow: 0 0 44px rgba(242, 201, 76, .35)
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      color: #1d1a0a;
+      background: var(--on);
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 30px;
+      cursor: pointer
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line)
+    }
+
+    .btn:hover {
+      filter: brightness(1.08)
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px
+    }
+
+    .stars {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 22px
+    }
+
+    .star {
+      flex: 1;
+      text-align: center;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--off);
+      transition: color .3s, transform .3s
+    }
+
+    .star.on {
+      color: var(--on);
+      transform: scale(1.25);
+      text-shadow: 0 0 10px var(--on)
+    }
+
+    .count {
+      color: var(--soft);
+      font-size: 15px;
+      margin: 0 0 8px
+    }
+
+    .opts {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px
+    }
+
+    .opt {
+      font: inherit;
+      text-align: left;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s
+    }
+
+    .opt:hover {
+      border-color: var(--gold);
+      background: rgba(242, 201, 76, .1)
+    }
+
+    .opt.picked {
+      border-color: var(--gold);
+      background: rgba(242, 201, 76, .22)
+    }
+
+    .res {
+      text-align: center
+    }
+
+    .res .planet {
+      margin-bottom: 14px
+    }
+
+    .res .lead {
+      color: var(--soft);
+      margin: 0 0 4px
+    }
+
+    .res p.d {
+      margin: 16px auto 0;
+      max-width: 30em;
+      text-align: left
+    }
+
+    .wish {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold);
+      text-align: left;
+      font-style: italic;
+      background: rgba(242, 201, 76, .08);
+      border-radius: 0 12px 12px 0
+    }
+
+    .bars {
+      margin: 26px 0 6px;
+      display: grid;
+      gap: 8px;
+      text-align: left
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: 130px 1fr 36px;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px
+    }
+
+    .bar i {
+      display: block;
+      height: 8px;
+      border-radius: 8px;
+      background: var(--off);
+      overflow: hidden
+    }
+
+    .bar b {
+      display: block;
+      height: 100%;
+      background: var(--on);
+      border-radius: 8px
+    }
+
+    .bar span:last-child {
+      text-align: right;
+      color: var(--soft)
+    }
+
+    .again {
+      margin-top: 22px
+    }
+
+    @media (max-width:480px) {
+      .bar {
+        grid-template-columns: 100px 1fr 34px
+      }
+
+      .panel {
+        padding: 22px 16px
+      }
+    }
+
+    .orb {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #4b5dc7, #1b2160 72%);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: 0 0 0 3px var(--gold), 0 0 40px rgba(242, 201, 76, .3);
+      animation: bob 5s ease-in-out infinite
+    }
+
+    .orb svg {
+      width: 84%;
+      height: 84%
+    }
+
+    .orb.big {
+      width: 176px;
+      height: 176px
+    }
+
+    .orb.mini {
+      width: 54px;
+      height: 54px;
+      margin: 0;
+      box-shadow: 0 0 0 2px var(--gold);
+      animation: none;
+      flex: none
+    }
+
+    @keyframes bob {
+      50% {
+        transform: translateY(-8px) rotate(2deg)
+      }
+    }
+
+    @keyframes inR {
+      from {
+        opacity: 0;
+        transform: translateX(28px)
+      }
+    }
+
+    @keyframes inL {
+      from {
+        opacity: 0;
+        transform: translateX(-28px)
+      }
+    }
+
+    @keyframes tw {
+      50% {
+        opacity: calc(var(--dots)*.4)
+      }
+    }
+
+    body::before {
+      animation: tw 4s ease-in-out infinite
+    }
+
+    .panel.fwd {
+      animation: inR .35s ease
+    }
+
+    .panel.back {
+      animation: inL .35s ease
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 6px
+    }
+
+    .head .count {
+      margin: 0
+    }
+
+    button.star {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      font-family: inherit;
+      cursor: pointer
+    }
+
+    button.star:disabled {
+      cursor: default
+    }
+
+    button.star.cur {
+      color: var(--gold)
+    }
+
+    .opt {
+      transition: border-color .15s, background .15s, transform .15s
+    }
+
+    .opt::before {
+      content: "✦";
+      color: var(--off);
+      margin-right: 10px;
+      transition: color .15s
+    }
+
+    .opt:hover::before,
+    .opt.picked::before {
+      color: var(--on)
+    }
+
+    .opt:hover {
+      transform: translateX(4px)
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px
+    }
+
+    .btn:disabled {
+      opacity: .4;
+      cursor: default;
+      filter: none
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 22px
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      min-height: 100dvh;
+      padding: 16px 12px 24px;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    button {
+      touch-action: manipulation
+    }
+
+    .btn {
+      min-height: 48px
+    }
+
+    .opt {
+      min-height: 52px;
+      font-size: 17px;
+      line-height: 1.4
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1.5fr;
+      gap: 8px;
+      position: sticky;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      margin: 22px -4px 0;
+      padding: 8px;
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      z-index: 2
+    }
+
+    .nav .btn {
+      padding: 12px 10px;
+      font-size: 16px
+    }
+
+    .start p.foot {
+      margin: 18px 0 0;
+      font-size: 14px
+    }
+
+    @media (hover:none) {
+      .opt:hover {
+        transform: none
+      }
+    }
+
+    @media (max-width:480px) {
+      .orb {
+        width: 128px;
+        height: 128px
+      }
+
+      .orb.big {
+        width: 150px;
+        height: 150px
+      }
+
+      h1 {
+        font-size: 38px
+      }
+
+      .panel {
+        padding: 18px 14px
+      }
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(5, 7, 25, .62)
+    }
+
+    .modal[hidden] {
+      display: none
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow: auto;
+      text-align: center;
+      background: var(--bg1);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: 24px 24px 0 0;
+      padding: 24px 22px calc(24px + env(safe-area-inset-bottom, 0px));
+      animation: up .3s ease
+    }
+
+    @keyframes up {
+      from {
+        transform: translateY(40px);
+        opacity: 0
+      }
+    }
+
+    .sheet p {
+      margin: 12px 0
+    }
+
+    .sheet .who {
+      font-weight: 600
+    }
+
+    .sheet .school {
+      font-family: "Marck Script", cursive;
+      font-size: 28px;
+      color: var(--gold);
+      margin: 6px 0 18px
+    }
+
+    .logo {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--card);
+      border: 2px dashed var(--line);
+      color: var(--soft);
+      font-family: "Marck Script", cursive;
+      font-size: 24px
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main id="app"></main>
+  <div class="modal" id="info" role="dialog" aria-modal="true" aria-labelledby="it" hidden>
+    <div class="sheet">
+      <div class="logo" id="logo"><img src="https://www.lit.msu.ru/themes/lit2011/images/logo_2x.png"></div>
+      <h2 id="it">О проекте</h2>
+      <p>Цифровой проект по сказке Антуана де Сент-Экзюпери «Маленький принц». Ответь на 12 вопросов и узнай, на кого из
+        героев ты похож.</p>
+      <p class="who">Выполнил: Тарелкин Иван, 6.6</p>
+      <p class="school">ЛИТ 1533</p><button class="btn" id="close">Закрыть</button>
+    </div>
+  </div>
+  <script>
+    var H = {
+      p: { s: '<svg viewBox="0 0 100 100"><path d="M70 62c10-6 18-4 24 2-8 2-16 4-24-2z" fill="#f2c94c"/><path d="M30 94c0-22 8-30 20-30s20 8 20 30z" fill="#2f8f6b"/><path d="M38 66l12 10 12-10-4-4H42z" fill="#f2c94c"/><polygon points="34,40 29,26 40,33 42,20 50,31 58,20 60,33 71,26 66,40" fill="#f2c94c"/><circle cx="50" cy="43" r="14" fill="#f6d7b0"/><path d="M36 40q14-14 28 0q-14-6-28 0z" fill="#f2c94c"/><circle cx="45" cy="45" r="1.7" fill="#1d2250"/><circle cx="56" cy="45" r="1.7" fill="#1d2250"/><path d="M46 51q4 3 8 0" stroke="#1d2250" stroke-width="1.4" fill="none"/></svg>', n: "Маленький принц", e: "🌟", d: "Ты мечтатель с открытым сердцем. Тебя тянет к закатам, звёздам и большим вопросам, а ещё ты боишься стать таким, как взрослые, которым ничто не интересно. Ты замечаешь то, что другие пропускают.", w: "Желаю тебе в новом году много приключений и открытий. Пусть у тебя всегда будет своя звезда и желание задавать вопросы." },
+      r: { s: '<svg viewBox="0 0 100 100"><path d="M50 92V58" stroke="#2f8f6b" stroke-width="3"/><path d="M50 80c-12-2-17-11-17-11 11-2 17 2 17 11zM50 72c10-2 15-10 15-10-10-2-15 2-15 10z" fill="#3aa57c"/><circle cx="50" cy="42" r="16" fill="#d6455d"/><circle cx="42" cy="46" r="10" fill="#e0607e"/><circle cx="58" cy="46" r="10" fill="#e0607e"/><circle cx="50" cy="38" r="9" fill="#c93a53"/><path d="M44 38q6-8 12 0q-6 4-12 0z" fill="#f08aa0"/><path d="M24 92C24 40 36 20 50 20S76 40 76 92" fill="none" stroke="#cfe3ff" stroke-width="2" opacity=".7"/><path d="M20 92h60" stroke="#cfe3ff" stroke-width="3"/></svg>', n: "Роза", e: "🌹", d: "Ты яркая натура: эмоциональная, любящая внимание и красоту. Внутри тебя много нежности, но ты прячешь её за шипами. Ты умеешь заботиться и хочешь, чтобы эту заботу замечали.", w: "Желаю тебе тепла и заботы, а ещё людей, которые видят тебя настоящей, даже без шипов." },
+      l: { s: '<svg viewBox="0 0 100 100"><path d="M68 82c20-4 24-26 10-38 5 15-1 26-18 28z" fill="#e8742a"/><path d="M78 50c5 7 5 14 0 20-5-6-5-14 0-20z" fill="#fff"/><path d="M32 90c0-18 8-28 18-28s18 10 18 28z" fill="#e8742a"/><path d="M50 62l-8 28h16z" fill="#fff"/><path d="M28 42l6-22 12 11h8l12-11 6 22c0 14-12 22-22 22s-22-8-22-22z" fill="#e8742a"/><path d="M50 64c-6 0-14-4-18-12 6 4 12 4 18 4s12 0 18-4c-4 8-12 12-18 12z" fill="#fff"/><circle cx="42" cy="47" r="1.9" fill="#1d2250"/><circle cx="58" cy="47" r="1.9" fill="#1d2250"/><circle cx="50" cy="57" r="2.5" fill="#1d2250"/></svg>', n: "Лис", e: "🦊", d: "Ты мудр и умеешь видеть сердцем. Для тебя важна настоящая дружба, и ты знаешь цену верности. Ты не торопишься сближаться, но если уж привязался, то навсегда.", w: "Желаю верных друзей рядом: тех, кого захочется приручить, и тех, кто приручит тебя." },
+      f: { s: '<svg viewBox="0 0 100 100"><circle cx="74" cy="32" r="22" fill="#f2c94c" opacity=".3"/><path d="M74 94V38" stroke="#d9c9a3" stroke-width="3"/><path d="M66 26h16l-2 12H68z" fill="#ffe08a"/><path d="M64 26l10-9 10 9z" fill="#d9c9a3"/><path d="M18 94c0-20 6-28 16-28s16 8 16 28z" fill="#b8493a"/><circle cx="34" cy="50" r="11" fill="#f6d7b0"/><path d="M23 44h22c-1-12-3-14-11-14s-10 2-11 14z" fill="#5b3a29"/><rect x="20" y="43" width="28" height="3" rx="1.5" fill="#5b3a29"/><circle cx="30" cy="52" r="1.4" fill="#1d2250"/><circle cx="38" cy="52" r="1.4" fill="#1d2250"/><path d="M48 74l18-18" stroke="#b8493a" stroke-width="5" stroke-linecap="round"/></svg>', n: "Фонарщик", e: "🏮", d: "Ты очень ответственный и трудолюбивый человек. Ты делаешь свою работу, даже когда она кажется рутинной, потому что слово дано. На таких, как ты, держится порядок вокруг.", w: "Желаю продуктивного года и времени на отдых, чтобы можно было просто посидеть и посмотреть на звёзды, которые ты зажигаешь." },
+      k: { s: '<svg viewBox="0 0 100 100"><path d="M16 94c2-26 12-36 34-36s32 10 34 36z" fill="#7b3fa0"/><path d="M32 62q18 14 36 0l4 10q-22 18-44 0z" fill="#fff"/><circle cx="40" cy="71" r="1.7" fill="#1d2250"/><circle cx="50" cy="76" r="1.7" fill="#1d2250"/><circle cx="60" cy="71" r="1.7" fill="#1d2250"/><circle cx="50" cy="45" r="14" fill="#f6d7b0"/><path d="M38 52q12 14 24 0q-2 10-12 10t-12-10z" fill="#eee"/><path d="M34 35l3-17 9 8 4-11 4 11 9-8 3 17z" fill="#f2c94c"/><rect x="34" y="33" width="32" height="5" fill="#e0a800"/><circle cx="45" cy="46" r="1.7" fill="#1d2250"/><circle cx="55" cy="46" r="1.7" fill="#1d2250"/></svg>', n: "Король", e: "👑", d: "Ты любишь быть в центре событий, отдавать распоряжения и чувствовать свою значимость. Главное для тебя, чтобы тебя уважали. Ты умеешь вести за собой и держать всё под контролем.", w: "Желаю тебе новых высот и признания, а ещё мудрости короля, который отдаёт только выполнимые приказы." }
+    };
+    var Q = [
+      ["Как ты обычно проводишь свободный вечер?", [["Смотрю на закат или на огни города из окна и размышляю о смысле жизни.", "p"], ["Навожу идеальный порядок в комнате и ухаживаю за собой, чтобы выглядеть на все сто.", "r"], ["Провожу время с самым близким другом и обсуждаю всё на свете.", "l"], ["Составляю расписание на завтра, чтобы ничего не забыть и всё успеть.", "f"]]],
+      ["Как ты относишься к критике в свой адрес?", [["Мне обидно, я могу даже всплакнуть: я ведь так старался!", "r"], ["Спокойно. Критика помогает понять, кто настоящий друг, а кто так.", "l"], ["Просто не слушаю. Взрослые всё равно ничего не понимают.", "p"], ["Принимаю к сведению, если это сказано по делу и с соблюдением субординации.", "k"]]],
+      ["Что для тебя самое сложное в учёбе в ЛИТе?", [["Заставлять себя делать рутинные дела каждый день без выходных.", "f"], ["Когда мои старания остаются незамеченными и меня никто не ценит.", "r"], ["Держать всё под контролем и никого не подвести.", "k"], ["Запоминать скучные цифры и факты, когда вокруг столько интересного.", "p"]]],
+      ["Твой друг грустит. Как ты его поддержишь?", [["Просто буду рядом молча. Иногда слова не нужны.", "l"], ["Скажу, что он самый лучший и уникальный в мире.", "r"], ["Возьму на себя его рутинные дела, чтобы он мог отдохнуть.", "f"], ["Спрошу, что случилось, и предложу чёткий план решения проблемы.", "k"]]],
+      ["Тебе поручили важный школьный проект. Какая у тебя роль?", [["Я лидер: раздаю указания и слежу, чтобы все всё сделали вовремя.", "k"], ["Я мозг: придумываю концепцию и рисую гениальные идеи.", "p"], ["Я исполнитель: методично и качественно делаю свою часть работы.", "f"], ["Я душа команды: слежу, чтобы в коллективе была хорошая атмосфера.", "l"]]],
+      ["Какой для тебя идеальный Новый год?", [["Тот, где всё идеально: от украшений на ёлке до подарков.", "r"], ["Тот, где за столом собираются только самые близкие и проверенные люди.", "l"], ["Тот, где я могу уединиться и встретить праздник наедине со своими мыслями.", "p"], ["Тот, где всё заранее записано в списке, подготовлено и сделано без суеты.", "f"]]],
+      ["Какая фраза тебе ближе всего?", [["«Приказ есть приказ».", "f"], ["«С каждого нужно спрашивать то, что он может дать».", "k"], ["«Зорко одно лишь сердце. Самого главного глазами не увидишь».", "l"], ["«Я боюсь стать таким, как взрослые, которым ничто не интересно».", "p"]]],
+      ["Какое у тебя главное новогоднее желание?", [["Найти настоящего друга, который меня поймёт.", "l"], ["Чтобы меня все любили и ценили мою красоту — внутреннюю и внешнюю.", "r"], ["Чтобы в следующем году было больше приключений и открытий.", "p"], ["Чтобы мои старания наконец заметили и поставили отличную оценку.", "f"]]],
+      ["Тебе поручили важную часть новогоднего оформления класса. Как ты возьмёшься за дело?", [["Сделаю всё строго по инструкции и в срок, даже если работа рутинная. Главное — результат.", "f"], ["Предложу самую необычную идею, чтобы всё выглядело волшебно и ни на что не было похоже.", "p"], ["Буду координировать: распределю, кто что делает, и прослежу, чтобы все сдали работу вовремя.", "k"], ["Займусь красотой: цвета, гирлянды, мельчайшие детали, чтобы все ахнули.", "r"]]],
+      ["Ты весь месяц готовился к сложному зачёту, а получил не тот балл, на который рассчитывал. Твоя реакция?", [["Очень расстроюсь и буду переживать: я ведь вложил в подготовку душу.", "r"], ["Проанализирую, где ошибся, и в следующий раз справлюсь. Опыт — это тоже важно.", "l"], ["Пойду доказывать преподавателю, что заслуживаю большего, и требовать справедливости!", "k"], ["Подумаю: ну и ладно, зато узнал что-то новое, а оценки — просто цифры.", "p"]]],
+      ["У тебя появился новый крутой гаджет или программа. Что ты сделаешь в первую очередь?", [["Настрою интерфейс так, чтобы он выглядел максимально стильно: обои, шрифты, виджеты.", "r"], ["Буду использовать его для общения с друзьями и создания чего-то крутого вместе с ними.", "l"], ["Составлю расписание и чётко распланирую, как буду использовать его для учёбы.", "f"], ["Изучу все скрытые функции, чтобы разбираться лучше всех и управлять процессом.", "k"]]],
+      ["Что для тебя самое ценное в новогодних подарках?", [["Внимание и забота, с которой он выбран. Даже маленькая вещь согревает.", "l"], ["Красота: подарок должен быть эстетичным!", "r"], ["Статус: подарок, по которому видно, что меня уважают.", "k"], ["Оригинальность: хочу то, чего ни у кого больше нет.", "p"]]]
+    ];
+    var app = document.getElementById("app"), i = 0, ans = [], busy = false;
+    function start() {
+      i = 0; ans = []; busy = false;
+      app.innerHTML = '<section class="panel start fwd"><div class="orb big" aria-hidden="true">' + H.p.s + '</div><h1>Кто ты из Маленького принца?</h1><p>Двенадцать вопросов про вечера, друзей и Новый год. В конце узнаешь, на кого из героев сказки похож, и получишь пожелание от него.</p><div class="row"><button class="btn" id="go">Начать</button><button class="btn ghost" id="sinfo">Инфо</button></div></section>';
+      document.getElementById("go").onclick = function () { ask(1) };
+      document.getElementById("sinfo").onclick = openInfo;
+    }
+    function reach() { var k = 0; while (k < Q.length && ans[k] != null) k++; return k }
+    function ask(d) {
+      var q = Q[i], s = "", r = reach();
+      sel = ans[i] != null ? ans[i] : null;
+      for (var k = 0; k < Q.length; k++)s += '<button class="star' + (ans[k] != null ? ' on' : '') + (k === i ? ' cur' : '') + '" data-k="' + k + '" aria-label="Вопрос ' + (k + 1) + '"' + (k > r ? ' disabled' : '') + '>★</button>';
+      var o = q[1].map(function (x, n) { return '<button class="opt' + (sel === n ? ' picked' : '') + '" data-n="' + n + '">' + x[0] + '</button>' }).join("");
+      app.innerHTML = '<section class="panel ' + (d < 0 ? 'back' : 'fwd') + '"><div class="stars">' + s + '</div><div class="head"><div class="orb mini" aria-hidden="true">' + H.p.s + '</div><p class="count">Вопрос ' + (i + 1) + ' из ' + Q.length + '</p></div><h2>' + q[0] + '</h2><div class="opts">' + o + '</div><div class="nav"><button class="btn ghost" id="prev"' + (i ? '' : ' disabled') + '>Назад</button><button class="btn ghost" id="info-btn">Инфо</button><button class="btn" id="next"' + (sel == null ? ' disabled' : '') + '>' + (i === Q.length - 1 ? 'Результат' : 'Дальше') + '</button></div></section>';
+      var b = app.querySelectorAll(".opt"), t = app.querySelectorAll(".star"), k;
+      for (k = 0; k < b.length; k++)b[k].onclick = pick;
+      for (k = 0; k < t.length; k++)t[k].onclick = function (e) { var j = +e.currentTarget.dataset.k; if (j !== i) { var dd = j > i ? 1 : -1; i = j; ask(dd) } };
+      document.getElementById("prev").onclick = prev;
+      document.getElementById("next").onclick = next;
+      document.getElementById("info-btn").onclick = openInfo;
+    }
+    function prev() { if (i > 0) { i--; ask(-1) } }
+    var sel = null, info = document.getElementById("info");
+    function openInfo() { info.hidden = false; document.getElementById("close").focus() }
+    function closeInfo() { info.hidden = true }
+    document.getElementById("close").onclick = closeInfo;
+    info.onclick = function (e) { if (e.target === info) closeInfo() };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeInfo() });
+    function next() { if (sel == null) return; ans[i] = sel; if (i < Q.length - 1) { i++; ask(1) } else finish() }
+    function pick(e) {
+      var b = e.currentTarget, a = app.querySelectorAll(".opt"), k;
+      for (k = 0; k < a.length; k++)a[k].classList.remove("picked");
+      b.classList.add("picked"); sel = +b.dataset.n;
+      document.getElementById("next").disabled = false;
+    }
+    function finish() {
+      var c = { p: 0, r: 0, l: 0, f: 0, k: 0 }, m = 0, k;
+      ans = ans.map(function (n, q) { return Q[q][1][n][1] });
+      ans.forEach(function (h) { c[h]++ });
+      for (k in c) if (c[k] > m) m = c[k];
+      var top = Object.keys(c).filter(function (h) { return c[h] === m });
+      var win = top[0];
+      if (top.length > 1) { for (k = ans.length - 1; k >= 0; k--) { if (top.indexOf(ans[k]) > -1) { win = ans[k]; break } } }
+      var h = H[win];
+      var bars = Object.keys(H).sort(function (a, b) { return c[b] - c[a] }).map(function (x) {
+        return '<div class="bar"><span>' + H[x].n + '</span><i><b style="width:' + Math.round(c[x] / Q.length * 100) + '%"></b></i><span>' + Math.round(c[x] / Q.length * 100) + '%</span></div>'
+      }).join("");
+      app.innerHTML = '<section class="panel res fwd"><div class="orb" aria-hidden="true">' + h.s + '</div><p class="lead">Ты — </p><h1>' + h.n + '</h1><p class="d">' + h.d + '</p><p class="wish">' + h.w + '</p><div class="bars">' + bars + '</div><div class="row"><button class="btn ghost" id="edit">Изменить ответы</button><button class="btn" id="again">Пройти заново</button></div></section>';
+      document.getElementById("again").onclick = start;
+      document.getElementById("edit").onclick = function () { ans = ans.map(function (h, q) { var n = 0; Q[q][1].forEach(function (x, j) { if (x[1] === h) n = j }); return n }); i = Q.length - 1; ask(-1) };
+      window.scrollTo(0, 0);
+    }
+    start();
+  </script>
+</body>
+
+</html>
